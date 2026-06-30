@@ -125,7 +125,8 @@ class DeepgramPanel {
       throw new Error('Microphone access denied — allow mic permission and retry.');
     }
 
-    const wsUrl = `ws://${window.location.host}/ws/deepgram`;
+    const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const wsUrl = `${wsProtocol}//${window.location.host}/ws/deepgram`;
     this.ws = new WebSocket(wsUrl);
     this.ws.binaryType = 'arraybuffer';
 
