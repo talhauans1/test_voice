@@ -1,0 +1,13 @@
+# Local-only test scripts: deepgram_voice_prep_test.py, elevenlabs_voice_prep_test.py
+# These scripts use the local microphone and speakers directly (PyAudio / Pygame).
+# They are NOT part of the web application and NOT needed for deployment.
+#
+# Install on Windows / Python 3.11:
+#   pip install -r requirements-local.txt
+#
+# If pyaudio fails (missing PortAudio):
+#   pip install pipwin && pipwin install pyaudio
+deepgram-sdk>=3.0.0
+elevenlabs>=1.0.0
+pygame>=2.5.0
+pyaudio>=0.2.14

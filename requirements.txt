@@ -1,17 +1,7 @@
-# ── Web Application Backend ──────────────────────────────────
+# Web application backend — install this for Railway / any deployment
 fastapi>=0.109.0
 uvicorn[standard]>=0.27.0
 python-dotenv>=1.0.0
 httpx>=0.26.0
 python-multipart>=0.0.9
-websockets>=10.0          # WebSocket client for Deepgram streaming proxy
-
-# ── Original Python test scripts ─────────────────────────────
-# (deepgram_voice_prep_test.py and elevenlabs_voice_prep_test.py)
-deepgram-sdk>=3.0.0
-elevenlabs>=1.0.0
-pygame>=2.5.0
-# PyAudio requires PortAudio. On Windows/Python 3.11, install with:
-#   pip install pyaudio
-# If that fails: pip install pipwin && pipwin install pyaudio
-pyaudio>=0.2.14
+websockets>=10.0

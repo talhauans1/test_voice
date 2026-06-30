@@ -22,12 +22,18 @@ source venv/bin/activate
 ### 2. Install dependencies
 
 ```bash
-pip install fastapi uvicorn[standard] python-dotenv httpx python-multipart
+pip install -r requirements.txt
 ```
 
-> The full `requirements.txt` also includes the original Python test scripts'
-> dependencies (`deepgram-sdk`, `elevenlabs`, `pygame`, `pyaudio`). Install
-> those separately if needed.
+> **Note — local test scripts only:** `deepgram_voice_prep_test.py` and
+> `elevenlabs_voice_prep_test.py` use `pyaudio` and `pygame` for direct
+> microphone/speaker access. These are **not** needed by the web app.
+> To run those scripts locally:
+> ```bash
+> pip install -r requirements-local.txt
+> ```
+> `pyaudio` requires PortAudio. On Windows, if the pip wheel fails:
+> `pip install pipwin && pipwin install pyaudio`
 
 ### 3. Add API keys
 
@@ -87,9 +93,11 @@ frontend/
 
 ### Deepgram panel
 1. Backend serves cross-examination question audio via Deepgram TTS (`/api/deepgram/tts/{n}`)
-2. Browser plays the audio, then records 10 s of mic input via MediaRecorder
-3. Recording is posted to `/api/deepgram/transcribe` → backend sends to Deepgram Nova-3 STT
-4. Transcript, confidence %, and API latency are shown below the panel
+2. Browser plays the audio, then opens a WebSocket to `/ws/deepgram` (backend proxy)
+3. Browser streams 16 kHz PCM mic audio → backend → Deepgram Nova-3 live STT
+4. Live partial transcripts appear word-by-word; user clicks "Stop Recording" when done
+5. Backend forwards `CloseStream` → Deepgram flushes final transcript + Metadata
+6. All 5 questions run automatically in sequence after a single "Start Questions" click
 
 ---
 
