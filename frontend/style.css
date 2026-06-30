@@ -1,0 +1,515 @@
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:       #0f2340;
+  --navy-mid:   #1a3a5c;
+  --blue:       #2563a8;
+  --blue-light: #3b82cc;
+  --accent:     #c8a84b;   /* gold — courtroom theme */
+  --bg:         #f0f3f7;
+  --surface:    #ffffff;
+  --border:     #d0d8e4;
+  --text:       #1a2332;
+  --text-muted: #5a6b82;
+  --success:    #16a34a;
+  --warning:    #d97706;
+  --danger:     #dc2626;
+
+  --radius: 10px;
+  --shadow: 0 2px 12px rgba(0,0,0,.10), 0 1px 3px rgba(0,0,0,.07);
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.app-header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  color: #fff;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 3px solid var(--accent);
+  flex-shrink: 0;
+}
+
+.app-header .logo {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.app-header .logo span { color: var(--accent); }
+
+.app-header .tagline {
+  font-size: 13px;
+  color: #9bb3cc;
+  margin-left: auto;
+  font-style: italic;
+}
+
+/* ── Mic warning ─────────────────────────────────────────── */
+#mic-warning {
+  display: none;
+  background: #fef3c7;
+  border-left: 4px solid var(--warning);
+  color: #92400e;
+  padding: 10px 20px;
+  font-size: 13px;
+}
+
+/* ── Main layout ─────────────────────────────────────────── */
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .main { grid-template-columns: 1fr; }
+}
+
+/* ── Panel ───────────────────────────────────────────────── */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-header {
+  background: linear-gradient(to right, var(--navy), var(--navy-mid));
+  color: #fff;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.panel-header .platform-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.el-logo { background: #6d28d9; color: #fff; }
+.dg-logo { background: #0891b2; color: #fff; }
+
+/* ── Status badge ────────────────────────────────────────── */
+.status-badge {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.status-idle       { background: rgba(255,255,255,.15); color: #c0cfe0; }
+.status-connecting { background: #1d4ed8; color: #bfdbfe; animation: pulse 1.4s infinite; }
+.status-active     { background: #15803d; color: #bbf7d0; animation: pulse 2s infinite; }
+.status-speaking   { background: #7c3aed; color: #e9d5ff; animation: pulse 1.5s infinite; }
+.status-recording  { background: #b91c1c; color: #fecaca; animation: pulse .8s infinite; }
+.status-processing { background: #b45309; color: #fde68a; animation: pulse 1.2s infinite; }
+.status-done       { background: #166534; color: #bbf7d0; }
+.status-error      { background: #991b1b; color: #fecaca; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .65; }
+}
+
+/* ── Panel body sections ─────────────────────────────────── */
+.panel-section {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-section:last-child { border-bottom: none; }
+
+/* ── Controls ────────────────────────────────────────────── */
+.controls-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 9px 20px;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) { background: var(--blue-light); }
+
+.btn-secondary {
+  background: var(--border);
+  color: var(--text);
+}
+.btn-secondary:hover:not(:disabled) { background: #c4cdd8; }
+
+/* Countdown */
+.countdown-display {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--danger);
+}
+
+.countdown-display .timer-ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fee2e2;
+  border: 2px solid var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ── Question display ────────────────────────────────────── */
+.question-display {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: #f8fafc;
+}
+
+.question-number {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.question-text {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+/* ── Transcript area ─────────────────────────────────────── */
+.transcript-area {
+  min-height: 220px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.placeholder {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-style: italic;
+  margin: auto 0;
+}
+
+/* ElevenLabs transcript items */
+.transcript-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 90%;
+}
+
+.transcript-agent { align-self: flex-start; }
+.transcript-user  { align-self: flex-end; }
+.transcript-system { align-self: center; max-width: 100%; }
+
+.t-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0 4px;
+}
+
+.transcript-agent .t-label { color: var(--blue); }
+.transcript-user  .t-label { color: var(--text-muted); text-align: right; }
+
+.t-text {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.transcript-agent .t-text {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: var(--text);
+  border-radius: 2px 10px 10px 10px;
+}
+
+.transcript-user .t-text {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: var(--text);
+  border-radius: 10px 2px 10px 10px;
+}
+
+.t-system {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  background: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/* Deepgram result entries */
+.dg-result-entry {
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.dg-result-q {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dg-result-a {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+.dg-result-meta {
+  display: flex;
+  gap: 8px;
+}
+
+.meta-badge {
+  padding: 2px 9px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.conf-badge  { background: #d1fae5; color: #065f46; }
+.time-badge  { background: #dbeafe; color: #1e40af; }
+
+/* ── Metrics section ─────────────────────────────────────── */
+.metrics-section {
+  padding: 14px 20px;
+  background: #f8fafc;
+}
+
+.metrics-section h3 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.metric-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--border);
+}
+
+.metric-row:last-of-type { border-bottom: none; }
+
+.metric-label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.metric-value {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Latency per-turn list */
+.latency-list {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.latency-entry {
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+/* ── Summary box (ElevenLabs) ────────────────────────────── */
+.summary-box {
+  display: none;
+  margin: 14px 20px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+}
+
+.summary-box .summary-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #92400e;
+  margin-bottom: 6px;
+}
+
+.summary-box .summary-text {
+  font-size: 13.5px;
+  color: #78350f;
+  line-height: 1.5;
+}
+
+/* ── Error message ───────────────────────────────────────── */
+.error-msg {
+  color: var(--danger);
+  font-size: 13px;
+  padding: 8px 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.app-footer {
+  text-align: center;
+  padding: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+/* ── Scrollbar styling ───────────────────────────────────── */
+.transcript-area::-webkit-scrollbar { width: 5px; }
+.transcript-area::-webkit-scrollbar-track { background: transparent; }
+.transcript-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── Deepgram streaming transcript ──────────────────────── */
+
+/* Live / partial transcript entry (animates while the user speaks) */
+.dg-live-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #eff6ff;
+  border: 1px dashed #93c5fd;
+  border-radius: 8px;
+  animation: dg-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes dg-pulse {
+  0%, 100% { border-color: #93c5fd; }
+  50%       { border-color: #3b82f6; }
+}
+
+.dg-live-badge {
+  flex-shrink: 0;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #1d4ed8;
+  background: #dbeafe;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+.dg-live-text {
+  font-size: 13.5px;
+  color: #1e3a8a;
+  line-height: 1.45;
+  font-style: italic;
+  min-height: 1.2em;
+}
+
+/* Final / locked transcript entry */
+.dg-final-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+}
+
+.dg-final-text {
+  flex: 1;
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* ── Stop / danger button ────────────────────────────────── */
+.btn-danger {
+  background: var(--danger);
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) { background: #b91c1c; }
+.btn-danger:disabled { opacity: .45; cursor: not-allowed; }

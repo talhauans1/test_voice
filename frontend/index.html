@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Prep Agent — Platform Comparison</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <header class="app-header">
+    <div class="logo">Voice <span>Prep</span> Agent</div>
+    <div class="tagline">ElevenLabs vs Deepgram · Local Test Environment</div>
+  </header>
+
+  <!-- ── Mic warning ────────────────────────────────────── -->
+  <div id="mic-warning">
+    ⚠️ Microphone access is blocked. Allow microphone permission in your browser settings, then refresh.
+  </div>
+
+  <!-- ── Two-panel layout ───────────────────────────────── -->
+  <main class="main">
+
+    <!-- ════════════════════════════════════════════════════
+         LEFT PANEL — ElevenLabs
+    ════════════════════════════════════════════════════ -->
+    <section class="panel" aria-label="ElevenLabs panel">
+
+      <div class="panel-header">
+        <div class="platform-logo el-logo">EL</div>
+        <h2>ElevenLabs</h2>
+        <span class="status-badge status-idle" id="el-status">Idle</span>
+      </div>
+
+      <!-- Controls -->
+      <div class="panel-section">
+        <p style="font-size:13px;color:#5a6b82;margin-bottom:10px;">
+          Real-time conversational AI. The agent acts as a mock prosecutor and
+          conducts a live cross-examination. Session ends automatically after 6 turns.
+        </p>
+        <div class="controls-row">
+          <button class="btn btn-primary" id="el-start-btn">Start Conversation</button>
+          <button class="btn btn-secondary" id="el-stop-btn" disabled>End Session</button>
+        </div>
+      </div>
+
+      <!-- Transcript -->
+      <div class="transcript-area" id="el-transcript">
+        <p class="placeholder">Conversation transcript will appear here once started…</p>
+      </div>
+
+      <!-- Summary (shown after 6 turns) -->
+      <div class="summary-box" id="el-summary">
+        <div class="summary-label">Agent Feedback</div>
+        <div class="summary-text"></div>
+      </div>
+
+      <!-- Metrics -->
+      <div class="metrics-section">
+        <h3>Session Metrics</h3>
+        <div class="metric-row">
+          <span class="metric-label">Turns completed</span>
+          <span class="metric-value" id="el-turns">0 / 6</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Avg response latency</span>
+          <span class="metric-value" id="el-avg-latency">—</span>
+        </div>
+        <div class="latency-list" id="el-latency-list"></div>
+      </div>
+
+    </section><!-- /ElevenLabs panel -->
+
+
+    <!-- ════════════════════════════════════════════════════
+         RIGHT PANEL — Deepgram
+    ════════════════════════════════════════════════════ -->
+    <section class="panel" aria-label="Deepgram panel">
+
+      <div class="panel-header">
+        <div class="platform-logo dg-logo">DG</div>
+        <h2>Deepgram</h2>
+        <span class="status-badge status-idle" id="dg-status">Idle</span>
+      </div>
+
+      <!-- Current question -->
+      <div class="question-display">
+        <div class="question-number" id="dg-question-num">Question — of 5</div>
+        <div class="question-text" id="dg-question-text">Loading questions…</div>
+      </div>
+
+      <!-- Controls -->
+      <div class="panel-section">
+        <p style="font-size:13px;color:#5a6b82;margin-bottom:10px;">
+          Click <strong>Start Questions</strong> once to begin the full session.
+          Each question plays automatically — speak your answer, then click
+          <strong>Stop Recording</strong> to move on. Questions advance on their own.
+        </p>
+        <div class="controls-row">
+          <button class="btn btn-primary" id="dg-start-btn">Start Questions</button>
+          <button class="btn btn-danger" id="dg-stop-btn" disabled style="display:none">Stop Recording</button>
+        </div>
+      </div>
+
+      <!-- Transcript / results -->
+      <div class="transcript-area" id="dg-transcript">
+        <p class="placeholder">Transcriptions will appear here after each answer…</p>
+      </div>
+
+      <!-- Metrics -->
+      <div class="metrics-section">
+        <h3>Session Metrics</h3>
+        <div class="metric-row">
+          <span class="metric-label">Last confidence score</span>
+          <span class="metric-value" id="dg-confidence">—</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Last API response time</span>
+          <span class="metric-value" id="dg-api-time">—</span>
+        </div>
+        <div class="metric-row">
+          <span class="metric-label">Running avg confidence</span>
+          <span class="metric-value" id="dg-avg-confidence">—</span>
+        </div>
+      </div>
+
+    </section><!-- /Deepgram panel -->
+
+  </main>
+
+  <footer class="app-footer">
+    Voice Prep Agent · Legal-Tech Demo · Localhost only · API keys are never sent to the browser
+  </footer>
+
+  <script src="/static/elevenlabs-panel.js"></script>
+  <script src="/static/deepgram-panel.js"></script>
+  <script src="/static/app.js"></script>
+
+</body>
+</html>
